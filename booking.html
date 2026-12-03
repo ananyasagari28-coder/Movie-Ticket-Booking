@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Tickets - Movie Ticket Booking</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo">🎬 MovieBooking</div>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="movies.html">Movies</a></li>
+            <li><a href="booking.html" class="active">Book Tickets</a></li>
+        </ul>
+    </nav>
+
+    <div class="container">
+        <h1>🎟️ Book Tickets</h1>
+        
+        <div class="booking-section">
+            <div class="step">
+                <h2>Step 1: Select Movie</h2>
+                <select id="movie-select" class="form-control">
+                    <option value="">Choose a movie...</option>
+                </select>
+            </div>
+
+            <div class="step" id="shows-section" style="display:none;">
+                <h2>Step 2: Select Show</h2>
+                <div id="shows-container" class="shows-grid"></div>
+            </div>
+
+            <div class="step" id="seats-section" style="display:none;">
+                <h2>Step 3: Select Seats</h2>
+                <div class="seat-legend">
+                    <span class="legend-item"><span class="seat available"></span> Available</span>
+                    <span class="legend-item"><span class="seat selected"></span> Selected</span>
+                    <span class="legend-item"><span class="seat booked"></span> Booked</span>
+                </div>
+                <div id="seat-map" class="seat-map"></div>
+                <div class="booking-summary">
+                    <p>Selected Seats: <span id="selected-seats">None</span></p>
+                    <p>Number of Seats: <span id="seat-count">0</span></p>
+                    <p>Total Price: ₹<span id="total-price">0</span></p>
+                    <button id="proceed-btn" class="btn-primary" disabled>Proceed to Payment</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Movie Ticket Booking System. All rights reserved.</p>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', initBooking);
+    </script>
+</body>
+</html>

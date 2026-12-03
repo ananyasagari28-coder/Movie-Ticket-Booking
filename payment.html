@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payment - Movie Ticket Booking</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo">🎬 MovieBooking</div>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="movies.html">Movies</a></li>
+            <li><a href="booking.html">Book Tickets</a></li>
+        </ul>
+    </nav>
+
+    <div class="container">
+        <h1>💳 Payment</h1>
+        
+        <div class="payment-section">
+            <div class="order-summary">
+                <h2>📋 Order Summary</h2>
+                <p>Movie: <span id="payment-movie">-</span></p>
+                <p>Show Time: <span id="payment-show">-</span></p>
+                <p>Seats: <span id="payment-seats">-</span></p>
+                <p class="total-amount">Total Amount: ₹<span id="payment-amount">0</span></p>
+            </div>
+
+            <form id="payment-form" class="payment-form">
+                <h2>💳 Payment Details</h2>
+                <div class="form-group">
+                    <label>Card Number</label>
+                    <input type="text" id="card-number" placeholder="1234 5678 9012 3456" maxlength="19" required>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Expiry Date</label>
+                        <input type="text" id="expiry" placeholder="MM/YY" maxlength="5" required>
+                    </div>
+                    <div class="form-group">
+                        <label>CVV</label>
+                        <input type="text" id="cvv" placeholder="123" maxlength="3" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Cardholder Name</label>
+                    <input type="text" id="card-name" placeholder="John Doe" required>
+                </div>
+                <button type="submit" class="btn-primary btn-full">Pay Now</button>
+            </form>
+
+            <div id="payment-success" class="success-message" style="display:none;">
+                <div class="success-icon">✅</div>
+                <h2>Payment Successful!</h2>
+                <p>Your tickets have been booked successfully.</p>
+                <div class="transaction-details">
+                    <p><strong>Transaction ID:</strong> <span id="transaction-id"></span></p>
+                    <p><strong>Booking ID:</strong> <span id="booking-id-display"></span></p>
+                </div>
+                <a href="movies.html" class="btn-primary">Browse More Movies</a>
+                <a href="index.html" class="btn-secondary">Back to Home</a>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Movie Ticket Booking System. All rights reserved.</p>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', initPayment);
+    </script>
+</body>
+</html>
